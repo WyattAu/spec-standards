@@ -1,0 +1,53 @@
+# kit-fj-v1: Forgejo port of .github/workflows/docs.yml@kit-v1.
+# Shared docs gate: reusable workflow consumed by every estate repo
+# (SPEC-CORE §9). Scripts are canonical and live in spec-standards; the
+# caller's repo is checked out for auditing, the gate tools are checked
+# out separately (persist-credentials: false, OMNI-CORE 10/11).
+# Actions pinned to latest majors (checkout v7, setup-node v7, 2026-10);
+# pin to commit SHAs per OMNI-CORE 11j before any release-critical use.
+name: docs
+
+on:
+  workflow_call:
+    inputs:
+      tier:
+        description: "Docs tier: s | k | a | d (SPEC-CORE §8)"
+        required: false
+        default: k
+        type: string
+      run_audit:
+        description: "Run scripts/spec-audit.py --repo after doc-lint"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  doc-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@v4
+        with:
+          fetch-depth: 0   # spec-audit freshness checks use git history
+
+      - name: check out gate scripts (spec-standards, pinned kit tag)
+        uses: https://code.forgejo.org/actions/checkout@v4
+        with:
+          repository: wyatt_admin/spec-standards
+          ref: kit-fj-v1
+          path: gate-tools
+          persist-credentials: false
+
+      # node+npx ship in the runner image (catthehacker); setup-node dropped
+
+      - name: doc-lint (tier ${{ inputs.tier }})
+        run: gate-tools/scripts/doc-lint.sh "${{ inputs.tier }}"
+
+      - name: spec-audit (repo mode)
+        if: inputs.run_audit
+        run: |
+          python3 -m pip install --quiet pyyaml || true
+          python3 gate-tools/scripts/spec-audit.py --repo . --tier "${{ inputs.tier }}"
