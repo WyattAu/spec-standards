@@ -16,7 +16,7 @@ files reference this contract and never fork it (OMNI-CORE 11i).
    SC-9). The gates are `scripts/doc-lint.sh` and `scripts/spec-audit.py`;
    `.github/workflows/docs.yml` runs exactly those.
 3. **SPEC-CORE is normative.** Any change to an invariant (SC-1 through
-   SC-10) or a schema (§3, §4, §5, §7) requires an ADR in `docs/adr/`, a
+   SC-12) or a schema (§3, §4, §5, §7) requires an ADR in `docs/adr/`, a
    header version bump, and a `CHANGELOG.md` entry.
 4. **Templates reference, never duplicate.** REQUIREMENTS.md,
    THREAT-MODEL.md, SECURITY.md, and CHANGELOG skeletons are owned by

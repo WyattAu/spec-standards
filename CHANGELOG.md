@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- SPEC-CORE v1.2.0: SC-12 roadmap documents are projections of the plan
+  ledger (ADR-0006): items point at their source, statuses are the §5
+  lifecycle stamps, dead items are deleted.
+
 ## 0.1.0 - 2026-10-31
 
 - doc-triage.py: tier + gate-matrix router (SPEC-CORE §7/§8), `make triage` verb; standardizes the fact-router contract (context-standards routing-contract).

@@ -1,11 +1,11 @@
 # spec-standards
 
-> Specification and documentation standard for the WyattAu estate: ten
+> Specification and documentation standard for the WyattAu estate: twelve
 > invariants (SPEC-CORE), prose rules (DOC-STYLE), tiered gates (S/K/A/D),
 > registry schema, and templates. Sibling of engineering-standards, which
 > owns code gates; the two reference each other and never fork.
 
-- [SPEC-CORE](SPEC-CORE.md): the ten invariants, truth-table/REQ/lifecycle
+- [SPEC-CORE](SPEC-CORE.md): the twelve invariants, truth-table/REQ/lifecycle
   formats, oracle rule, registry schema, tiers, gate inventory
 - [DOC-STYLE](DOC-STYLE.md): prose register, citation rule, character rule,
   status stamps
