@@ -36,6 +36,7 @@ ci: test check audit
 
 test:
 	@bash scripts/tests/test-doc-lint.sh
+	@bash scripts/tests/test-spec-audit.sh
 
 triage:
 	@python3 scripts/doc-triage.py --repo . --registry $(REGISTRY)
