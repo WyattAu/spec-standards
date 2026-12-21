@@ -32,7 +32,10 @@ registry:
 		echo "SKIP: registry not found at $(REGISTRY)"; \
 	fi
 
-ci: check audit
+ci: test check audit
+
+test:
+	@bash scripts/tests/test-doc-lint.sh
 
 triage:
 	@python3 scripts/doc-triage.py --repo . --registry $(REGISTRY)
