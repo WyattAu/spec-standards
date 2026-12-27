@@ -83,5 +83,11 @@ new_case reqorphan;  clean_tree
 printf '# Fixture spec\n\n> **Status: CURRENT (v1.0.0).**\n\n**Oracle:** golden.txt\n\n| REQ | Statement | Verified by |\n|---|---|---|\n| REQ-FIX-001 | It works | test_one |\n' > "$D/SPEC.md"
 run_case reqorphan "" "no code tag" s --req-check
 
+# A REQ id quoted inside backticks is a definition, not a requirement
+# (REQ-WIRE-001 false positive, 2026-12-27).
+new_case reqcodespan; clean_tree
+printf '# Fixture spec\n\n> **Status: CURRENT (v1.0.0).**\n\n**Oracle:** golden.txt\n\nIds look like `REQ-EXM-001`.\n' > "$D/SPEC.md"
+run_absent reqcodespan 0 "REQ-EXM-001" s --req-check
+
 echo "test-doc-lint: $PASS passed, $FAILS failed"
 [ "$FAILS" -eq 0 ]
